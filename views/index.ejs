@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Checkout Test</title>
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+    </head>
+<body>
+    <h1>Flutterwave Payment Gateway Test 💳</h1>
+    <p>Click the button below to launch the checkout modal.</p>
+    <button type="button" onclick="makePayment()">Pay Now</button>
+
+    <script>
+        function makePayment() {
+            FlutterwaveCheckout({
+                // The public key is securely injected by the server
+                public_key: '<%= flutterwavePublicKey %>', 
+                
+                tx_ref: 'titanic-' + Date.now(),
+                amount: 54600,
+                currency: 'NGN',
+                customer: {
+                    email: 'rose@unsinkableship.com',
+                    name: 'Rose DeWitt Bukater',
+                },
+                customizations: {
+                    title: 'The Titanic Store',
+                },
+            });
+        }
+    </script>
+</body>
+</html>
